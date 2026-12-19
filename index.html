@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N.O.I.S.E. 2026 — Night of Innovation in Silicon &amp; Electronics</title>
+  <meta name="description" content="N.O.I.S.E. 2026 is a 24-hour overnight hardware hackathon by Mixed Signals MEC. Two tracks: Embedded Systems and FPGA / VLSI. May the silicon be with you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Caveat:wght@600;700&family=Chakra+Petch:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0c'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z' fill='%23caef19'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ========== OPENING CRAWL ========== -->
+  <div class="crawl" id="crawl" aria-hidden="true">
+    <p class="crawl__intro">A long time ago in a lab<br />not so far away…</p>
+    <div class="crawl__stage">
+      <div class="crawl__text">
+        <p class="crawl__ep">Episode 2026</p>
+        <h2>N.O.I.S.E.</h2>
+        <p class="crawl__sub">Night of Innovation in Silicon &amp; Electronics</p>
+        <p>The galaxy's student builders are called to a 24-hour overnight hardware hackathon, held by <b>Mixed Signals MEC</b> at Govt. Model Engineering College, Kochi.</p>
+        <p>Two paths open before each crew. <b>Embedded Systems:</b> sense, compute, respond with real sensors and firmware. <b>FPGA / VLSI:</b> forge digital hardware in RTL and bring it to life on silicon.</p>
+        <p>One night. Six to seven March. Crews of two to four. Build the circuit. Command the system.</p>
+        <p class="crawl__end">May the silicon be with you.</p>
+      </div>
+    </div>
+    <button class="crawl__skip" id="crawlSkip" type="button">Skip intro →</button>
+  </div>
+
+  <!-- Starfield background -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress line -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ========== NAV ========== -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="N.O.I.S.E. home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text"><span class="hide-sm">MIXED SIGNALS <em>×</em> </span><b>N.O.I.S.E.</b></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#tracks">Tracks</a>
+      <a href="#schedule">Timeline</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true" title="Toggle lightsaber sound">
+        <span class="sound-icon" aria-hidden="true">♪</span><span class="sound-label">Sound</span>
+      </button>
+      <a class="btn btn--ghost" href="#register">Register Now <span class="hide-sm">— It's free</span></a>
+      <button class="nav__burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <!-- Battle station line art -->
+      <svg class="battle-station" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" />
+        <ellipse cx="100" cy="104" rx="92" ry="11" />
+        <path d="M12 92h176" />
+        <circle cx="132" cy="70" r="27" class="bs-dish" />
+        <circle cx="132" cy="70" r="10" />
+        <path d="M106 70h16M132 44v16" />
+        <path d="M40 150c18 6 40 10 62 10s44-4 62-10" opacity=".5" />
+      </svg>
+
+      <!-- Starfighters crossing the sky -->
+      <div class="hero__squad" aria-hidden="true">
+        <svg class="fighter fighter--tie f-tie1" viewBox="0 0 120 80">
+          <path d="M34 12 L12 40 L34 68 L40 68 L22 40 L40 12 Z" />
+          <path d="M86 12 L108 40 L86 68 L80 68 L98 40 L80 12 Z" />
+          <path d="M40 38h18M62 38h18M40 42h18M62 42h18" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="60" cy="40" r="13" />
+          <circle cx="60" cy="40" r="4.5" />
+        </svg>
+        <svg class="fighter fighter--xwing f-x1" viewBox="0 0 120 80">
+          <path d="M116 40 L74 35 L30 36 L30 44 L74 45 Z" />
+          <path d="M60 36 L22 8 L16 12 L52 38 Z" />
+          <path d="M60 44 L22 72 L16 68 L52 42 Z" />
+          <path d="M74 35 L46 16 L41 20 L66 36 Z" />
+          <path d="M74 45 L46 64 L41 60 L66 44 Z" />
+          <rect x="18" y="30" width="5" height="20" rx="1.5" />
+        </svg>
+        <svg class="fighter fighter--tie f-tie2" viewBox="0 0 120 80">
+          <path d="M34 12 L12 40 L34 68 L40 68 L22 40 L40 12 Z" />
+          <path d="M86 12 L108 40 L86 68 L80 68 L98 40 L80 12 Z" />
+          <path d="M40 38h18M62 38h18M40 42h18M62 42h18" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="60" cy="40" r="13" />
+          <circle cx="60" cy="40" r="4.5" />
+        </svg>
+      </div>
+
+      <p class="hero__kicker script reveal">Episode 2026 · A Mixed Signals MEC production</p>
+
+      <h1 class="hero__title">
+        <span class="line reveal">THE FORCE</span>
+        <span class="line reveal">IS IN SILICON</span>
+        <span class="hero__script script reveal">May the circuit be with you.</span>
+      </h1>
+
+      <p class="hero__sub reveal">N.O.I.S.E. — Night of Innovation in Silicon &amp; Electronics. A 24-hour overnight hardware hackathon. Build the circuit. Command the system.</p>
+
+      <!-- Holocron / kyber cube visual (clickable) -->
+      <button class="holocron reveal" id="holocron" type="button" aria-label="Ignite the holocron">
+        <span class="holocron__ring holocron__ring--1"></span>
+        <span class="holocron__ring holocron__ring--2"></span>
+        <span class="holocron__ring holocron__ring--3"></span>
+        <span class="holocron__cube" id="holoCube">
+          <span class="cube-face cube-face--front"><span class="cube-glyph">&lt;/&gt;</span></span>
+          <span class="cube-face cube-face--back"></span>
+          <span class="cube-face cube-face--right"><span class="cube-glyph">N</span></span>
+          <span class="cube-face cube-face--left"></span>
+          <span class="cube-face cube-face--top"></span>
+          <span class="cube-face cube-face--bottom"></span>
+        </span>
+        <span class="holocron__beam"></span>
+        <span class="holocron__pulse"></span>
+      </button>
+      <p class="holocron__hint script reveal">tap the holocron</p>
+
+      <div class="hero__meta">
+        <div class="meta-card tilt reveal">
+          <strong>06–07</strong>
+          <span>March · Tentative</span>
+        </div>
+        <div class="meta-card meta-card--mid tilt reveal">
+          <strong>24 HRS</strong>
+          <span>One night in hyperspace</span>
+        </div>
+        <div class="meta-card tilt reveal">
+          <strong>MEC</strong>
+          <span>Kochi · On-site + Online</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>A long time ago…</span><i>✦</i><span>N.O.I.S.E. 2026</span><i>✦</i><span>Embedded Systems</span><i>✦</i><span>FPGA / VLSI</span><i>✦</i><span>24 Hours</span><i>✦</i><span>May the Silicon Be With You</span><i>✦</i><span>Choose Your Side</span><i>✦</i>
+        <span>A long time ago…</span><i>✦</i><span>N.O.I.S.E. 2026</span><i>✦</i><span>Embedded Systems</span><i>✦</i><span>FPGA / VLSI</span><i>✦</i><span>24 Hours</span><i>✦</i><span>May the Silicon Be With You</span><i>✦</i><span>Choose Your Side</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section about" id="about">
+      <h2 class="section-title reveal"><span class="script">The Mission</span><span class="display">ABOUT N.O.I.S.E.</span></h2>
+
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="reveal">A long time ago, in a lab not so far away… a group of student engineers decided one night was not enough for sleep. <strong>N.O.I.S.E.</strong> — Night of Innovation in Silicon &amp; Electronics — is a 24-hour overnight hardware hackathon organised by <strong>Mixed Signals MEC</strong>.</p>
+          <p class="reveal">Student innovators design, build, test and demonstrate practical electronic systems under a time-bound engineering challenge. The galaxy is split into two paths: <strong>Embedded Systems</strong> for complete sensor-driven prototypes, and <strong>FPGA / VLSI</strong> for digital hardware architectures and accelerators using RTL and FPGA platforms.</p>
+          <p class="reveal">Bring your crew. Pick your side. Trust the Force — and your testbenches.</p>
+        </div>
+
+        <div class="about__stats">
+          <div class="stat-card tilt reveal"><span class="stat-card__label">Duration</span><strong>24 <small>hrs</small></strong><span class="stat-card__sub">One night. One build.</span></div>
+          <div class="stat-card tilt reveal"><span class="stat-card__label">Format</span><strong>2 <small>rounds</small></strong><span class="stat-card__sub">Online + On-site</span></div>
+          <div class="stat-card tilt reveal"><span class="stat-card__label">Crew size</span><strong>2–4 <small>members</small></strong><span class="stat-card__sub">One team lead</span></div>
+          <div class="stat-card tilt reveal"><span class="stat-card__label">Paths</span><strong>2 <small>tracks</small></strong><span class="stat-card__sub">Pick one at registration</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COUNTDOWN ========== -->
+    <section class="section countdown-wrap" aria-label="Countdown">
+      <p class="countdown__caption script reveal">The countdown to ignition</p>
+      <div class="countdown reveal" id="countdown">
+        <div class="countdown__unit"><span class="countdown__num" id="cdDays">00</span><span class="countdown__label">Days</span></div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit"><span class="countdown__num" id="cdHours">00</span><span class="countdown__label">Hours</span></div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit"><span class="countdown__num" id="cdMins">00</span><span class="countdown__label">Minutes</span></div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit"><span class="countdown__num" id="cdSecs">00</span><span class="countdown__label">Seconds</span></div>
+      </div>
+      <p class="countdown__note reveal">Target: 6 March, 9:00 AM IST · dates are tentative, so the timer rolls to the next 6 March once a date passes</p>
+    </section>
+
+    <!-- ========== TAGLINE ========== -->
+    <section class="section tagline">
+      <h2 class="tagline__title reveal">
+        <span class="display">BUILD THE CIRCUIT.</span>
+        <span class="display lime">COMMAND THE SYSTEM.</span>
+      </h2>
+      <p class="tagline__sub reveal">Four moves stand between you and the council of judges.</p>
+    </section>
+
+    <!-- ========== STEPS (tilted cards) ========== -->
+    <section class="section steps" aria-label="How it works">
+      <div class="steps__fan">
+        <article class="step-card tilt reveal">
+          <span class="step-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+          </span>
+          <h3 class="script">Hear the call</h3>
+          <p>Form a crew of 2–4. Pick one path. Send your abstract in Round 1.</p>
+        </article>
+        <article class="step-card tilt reveal">
+          <span class="step-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4L10.5 13.5M8 14l2 2M4 20l2.5-2.5M9 11l4 4M6 14l4 4M14 6l4 4"/></svg>
+          </span>
+          <h3 class="script">Forge the blade</h3>
+          <p>Sensors, boards, RTL and firmware. Build only inside the 24 hours.</p>
+        </article>
+        <article class="step-card tilt reveal">
+          <span class="step-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 11-7 7-7-7zM12 3v18M5 14h14"/></svg>
+          </span>
+          <h3 class="script">Face the trials</h3>
+          <p>Test your system. Pass the mentor checkpoint. Fix what fails.</p>
+        </article>
+        <article class="step-card tilt reveal">
+          <span class="step-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L6 21l6-3 6 3-2.5-7.5"/></svg>
+          </span>
+          <h3 class="script">Join the council</h3>
+          <p>Present a live demo to the judging panel. Claim your bounty.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== TRACKS ========== -->
+    <section class="section tracks" id="tracks">
+      <h2 class="section-title reveal"><span class="script">Choose your side</span><span class="display">TWO PATHS</span></h2>
+      <p class="section-lead reveal">Pick one path at registration. Each path has its own blade, its own prize pool, its own limits and its own trials. Tap a lightsaber to ignite it.</p>
+
+      <div class="sabers reveal" role="tablist" aria-label="Tracks">
+        <button class="saber saber--green is-active" id="tabEmbedded" role="tab" aria-selected="true" aria-controls="panelEmbedded" data-track="embedded" type="button">
+          <span class="saber__blade"></span>
+          <span class="saber__hilt"><i></i><i></i><i></i></span>
+          <span class="saber__label"><em>Track 01 · The green blade</em> Embedded Systems</span>
+        </button>
+        <button class="saber saber--blue" id="tabFpga" role="tab" aria-selected="false" aria-controls="panelFpga" data-track="fpga" type="button" tabindex="-1">
+          <span class="saber__blade"></span>
+          <span class="saber__hilt"><i></i><i></i><i></i></span>
+          <span class="saber__label"><em>Track 02 · The blue blade</em> FPGA / VLSI</span>
+        </button>
+      </div>
+
+      <!-- Embedded panel -->
+      <article class="track-panel is-active" id="panelEmbedded" role="tabpanel" aria-labelledby="tabEmbedded">
+        <div class="track-panel__head">
+          <div>
+            <span class="track-tag">Track 01 · Embedded Systems</span>
+            <h3 class="track-panel__motto script">Sense. Compute. Respond.</h3>
+            <p>Complete sensor-driven electronic prototypes built with microcontrollers, sensors, actuators and firmware.</p>
+          </div>
+          <div class="track-panel__prize">
+            <span>Up to 20 teams</span>
+            <strong>₹25,000</strong>
+            <span>prize pool</span>
+          </div>
+        </div>
+        <div class="track-panel__cols">
+          <div>
+            <h4>Suggested domains</h4>
+            <ul class="chip-list">
+              <li>Smart agriculture &amp; environment</li>
+              <li>Biomedical &amp; assistive technology</li>
+              <li>Smart mobility &amp; traffic</li>
+              <li>Smart energy &amp; automation</li>
+              <li>Interactive electronics</li>
+            </ul>
+            <p class="fineprint">Original ideas are welcome if they can be demonstrated safely.</p>
+          </div>
+          <div>
+            <h4>What you will do</h4>
+            <ul class="tick-list">
+              <li>Define a real-world problem</li>
+              <li>Interface sensors with the board</li>
+              <li>Write firmware and control logic</li>
+              <li>Test and demo the full system</li>
+            </ul>
+            <p class="fineprint"><strong>Complete submission:</strong> a working hardware prototype with functional input, processing and output. Software-only projects are not sufficient.</p>
+          </div>
+          <div>
+            <h4>Judging criteria</h4>
+            <ul class="bars">
+              <li><span>Functionality and reliability</span><b>25%</b><i style="--v:25%"></i></li>
+              <li><span>Technical implementation</span><b>20%</b><i style="--v:20%"></i></li>
+              <li><span>Innovation and originality</span><b>20%</b><i style="--v:20%"></i></li>
+              <li><span>Relevance and impact</span><b>15%</b><i style="--v:15%"></i></li>
+              <li><span>Integration and testing</span><b>10%</b><i style="--v:10%"></i></li>
+              <li><span>Presentation and demo</span><b>10%</b><i style="--v:10%"></i></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- FPGA panel -->
+      <article class="track-panel" id="panelFpga" role="tabpanel" aria-labelledby="tabFpga" hidden>
+        <div class="track-panel__head">
+          <div>
+            <span class="track-tag">Track 02 · FPGA / VLSI</span>
+            <h3 class="track-panel__motto script">From algorithm to silicon.</h3>
+            <p>Digital hardware architectures and accelerators in Verilog / SystemVerilog, deployed on an FPGA board. Focus: edge AI and real-time signal processing.</p>
+          </div>
+          <div class="track-panel__prize">
+            <span>Up to 15 teams</span>
+            <strong>₹20,000</strong>
+            <span>prize pool</span>
+          </div>
+        </div>
+        <div class="track-panel__cols">
+          <div>
+            <h4>Suggested domains</h4>
+            <ul class="chip-list">
+              <li>Agriculture &amp; environment</li>
+              <li>Biomedical &amp; assistive systems</li>
+              <li>Traffic &amp; mobility</li>
+              <li>Smart energy</li>
+              <li>Signal processing: FIR, FFT, noise reduction</li>
+            </ul>
+            <p class="fineprint"><strong>Track boundary:</strong> the core computation must be in Verilog / SystemVerilog RTL. A Python model on the FPGA's embedded processor alone does not qualify.</p>
+          </div>
+          <div>
+            <h4>What you deliver</h4>
+            <ul class="tick-list">
+              <li>RTL, testbenches and simulation</li>
+              <li>Synthesis and timing reports</li>
+              <li>FPGA demo with latency, throughput, frequency and utilisation</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Judging criteria</h4>
+            <ul class="bars">
+              <li><span>RTL correctness and verification</span><b>25%</b><i style="--v:25%"></i></li>
+              <li><span>FPGA implementation and demo</span><b>20%</b><i style="--v:20%"></i></li>
+              <li><span>Performance and resource efficiency</span><b>20%</b><i style="--v:20%"></i></li>
+              <li><span>Architecture and innovation</span><b>15%</b><i style="--v:15%"></i></li>
+              <li><span>Application relevance</span><b>10%</b><i style="--v:10%"></i></li>
+              <li><span>Presentation and explanation</span><b>10%</b><i style="--v:10%"></i></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lightsaber duel mini-game -->
+      <div class="duel reveal" id="duel">
+        <div class="duel__head">
+          <div>
+            <span class="duel__kicker">Mini-game · Blaster duel</span>
+            <h3 class="duel__title display" id="duelTitle">DEFLECT THE BOLTS</h3>
+          </div>
+          <div class="duel__hud">
+            <div class="duel__stat"><span>Score</span><strong id="duelScore">0</strong></div>
+            <div class="duel__stat"><span>Best</span><strong id="duelBest">0</strong></div>
+            <div class="duel__stat"><span>Shields</span><strong class="duel__lives" id="duelLives" aria-label="3 shields left"><i></i><i></i><i></i></strong></div>
+          </div>
+        </div>
+        <div class="duel__stage" id="duelStage">
+          <canvas class="duel__canvas" id="duelCanvas" width="900" height="440" tabindex="0" aria-label="Duel arena. Move the lightsaber with the pointer or the left and right arrow keys to deflect red blaster bolts."></canvas>
+          <div class="duel__overlay" id="duelOverlay">
+            <p class="duel__overlay-script script" id="duelOverlayScript">Ready, youngling?</p>
+            <p class="duel__overlay-text" id="duelOverlayText">Swing your lightsaber into the red bolts. Each deflect adds one point. Three misses end the duel.</p>
+            <button class="btn btn--solid" id="duelBtn" type="button">Ignite lightsaber</button>
+          </div>
+        </div>
+        <p class="duel__foot fineprint">Move your pointer over the arena to swing, or drag on a touch screen. You can also use the left and right arrow keys. The blade takes the colour of the track you pick above.</p>
+      </div>
+    </section>
+
+    <!-- ========== SCHEDULE ========== -->
+    <section class="section schedule" id="schedule">
+      <h2 class="section-title reveal"><span class="script">The campaign</span><span class="display">TIMELINE</span></h2>
+
+      <div class="rounds">
+        <div class="round-card tilt reveal">
+          <span class="round-card__num">01</span>
+          <h3>Registrations open</h3>
+          <p class="round-card__script script">The call goes out</p>
+          <p>Form your crew and choose one track.</p>
+          <span class="round-card__date">Date · to be announced</span>
+        </div>
+        <div class="round-card tilt reveal">
+          <span class="round-card__num">02</span>
+          <h3>Registrations close</h3>
+          <p class="round-card__script script">The gates seal</p>
+          <p>Last call for the galaxy's builders.</p>
+          <span class="round-card__date">Date · to be announced</span>
+        </div>
+        <div class="round-card tilt reveal">
+          <span class="round-card__num">03</span>
+          <h3>Shortlist announced</h3>
+          <p class="round-card__script script">The chosen crews</p>
+          <p>Selected teams receive the final challenge.</p>
+          <span class="round-card__date">Date · to be announced</span>
+        </div>
+        <div class="round-card tilt reveal">
+          <span class="round-card__num">04</span>
+          <h3>Buildathon</h3>
+          <p class="round-card__script script">Into hyperspace</p>
+          <p>24 hours on-site. Results and awards at the close.</p>
+          <span class="round-card__date">6–7 March 2026 · tentative</span>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div class="phase reveal">
+          <span class="phase__tag">Round 1 · Send a transmission</span>
+          <h3>Online screening</h3>
+          <p>Submit a short abstract (about 300 words) with track-specific details. Judged on relevance, feasibility, originality and readiness.</p>
+        </div>
+        <div class="phase reveal">
+          <span class="phase__tag">Round 2 · The 24-hour campaign</span>
+          <h3>On-site buildathon</h3>
+          <p>Shortlisted teams get the final challenge, build and test over 24 hours, then present to the judges.</p>
+        </div>
+      </div>
+
+      <ol class="hyperspace" id="hyperspace">
+        <span class="hs-fill" id="hsFill" aria-hidden="true"></span>
+        <li class="reveal"><span class="hs-time">Hr 0–1</span><span class="hs-dot"></span><span class="hs-text">Check-in, briefing, safety</span></li>
+        <li class="reveal"><span class="hs-time">Hr 1–2</span><span class="hs-dot"></span><span class="hs-text">Planning and allocation</span></li>
+        <li class="reveal"><span class="hs-time">Hr 2–10</span><span class="hs-dot"></span><span class="hs-text">Development Sprint 1</span></li>
+        <li class="reveal"><span class="hs-time">Hr 10–11</span><span class="hs-dot"></span><span class="hs-text">Mentor checkpoint</span></li>
+        <li class="reveal"><span class="hs-time">Hr 11–12</span><span class="hs-dot"></span><span class="hs-text">Meal break and rest</span></li>
+        <li class="reveal"><span class="hs-time">Hr 12–19</span><span class="hs-dot"></span><span class="hs-text">Sprint 2: integration, testing</span></li>
+        <li class="reveal"><span class="hs-time">Hr 19–21</span><span class="hs-dot"></span><span class="hs-text">Validation and submission</span></li>
+        <li class="reveal"><span class="hs-time">Hr 21–23</span><span class="hs-dot"></span><span class="hs-text">Demos and judging</span></li>
+        <li class="reveal"><span class="hs-time">Hr 23–24</span><span class="hs-dot"></span><span class="hs-text">Results and awards</span></li>
+      </ol>
+      <p class="fineprint reveal">Proposed schedule; the final timetable will be announced. Click a step to lock onto it.</p>
+    </section>
+
+    <!-- ========== PRIZES ========== -->
+    <section class="section prizes" id="prizes">
+      <h2 class="section-title reveal"><span class="script">The bounty</span><span class="display">PRIZES &amp; PERKS</span></h2>
+
+      <div class="bounty">
+        <div class="bounty__row reveal">
+          <div class="bounty__label"><span class="line"></span><span><em>Track 01 · Green blade</em>Embedded Systems</span></div>
+          <div class="bounty__amount">
+            <strong>₹25,000</strong>
+            <div class="bounty__ring" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="bounty__row bounty__row--rev reveal">
+          <div class="bounty__label"><span class="line"></span><span><em>Track 02 · Blue blade</em>FPGA / VLSI</span></div>
+          <div class="bounty__amount">
+            <strong>₹20,000</strong>
+            <div class="bounty__ring bounty__ring--blue" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="bounty__note reveal">Separate prize pools for each track.</p>
+
+      <div class="more reveal">
+        <div class="more__tags" aria-hidden="true">
+          <span class="tag tag--dark tilt">Is that all?</span>
+          <span class="tag tag--lime tilt">NOPE!</span>
+        </div>
+        <h3 class="more__title display">EVERY SELECTED CREW GETS MORE</h3>
+        <ul class="perks">
+          <li class="tilt reveal"><b>Hardware access</b><span>Boards, FPGA kits, components and tools from the organiser inventory.</span></li>
+          <li class="tilt reveal"><b>Mentor reviews</b><span>A technical checkpoint during the night with real mentors.</span></li>
+          <li class="tilt reveal"><b>Live demo</b><span>Present your build in front of the judging panel.</span></li>
+          <li class="tilt reveal"><b>Showcase</b><span>Your project gets featured by Mixed Signals MEC.</span></li>
+          <li class="tilt reveal"><b>Your ownership</b><span>You keep ownership of your ideas and designs.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== RULES & HARDWARE ========== -->
+    <section class="section rules" id="rules">
+      <h2 class="section-title reveal"><span class="script">Code of the Order</span><span class="display">RULES &amp; HARDWARE</span></h2>
+
+      <div class="rules__grid">
+        <article class="rule-card reveal">
+          <h3>Participation</h3>
+          <ul class="tick-list">
+            <li>Teams of 2–4 members</li>
+            <li>One track per team, chosen at registration</li>
+            <li>One team lead as point of contact</li>
+            <li>Every member contributes and attends checkpoints</li>
+            <li>Open to: eligibility to be announced</li>
+          </ul>
+        </article>
+        <article class="rule-card reveal">
+          <h3>Conduct &amp; safety</h3>
+          <ul class="tick-list">
+            <li>Build only within the competition period</li>
+            <li>No pre-built projects; acknowledge third-party code</li>
+            <li>No external help unless authorised</li>
+            <li>No mains-voltage circuits, open flames or hazardous chemicals</li>
+            <li>Insulate wiring; return and care for shared equipment</li>
+          </ul>
+        </article>
+        <article class="rule-card reveal">
+          <h3>Hardware · Bring your own</h3>
+          <p>ESP32, Seeed XIAO, Raspberry Pi, other dev boards, any FPGA board, sensors, actuators, modules and tools. No prior permission needed.</p>
+        </article>
+        <article class="rule-card reveal">
+          <h3>Hardware · From our armoury</h3>
+          <p>Boards from the published inventory, breadboards, wires, LEDs, resistors, buttons, servos, buzzers, displays, motor drivers and shared tools.</p>
+          <p class="fineprint">Request boards through the official hardware request form during the event. Allocation is first-come, first-served and subject to availability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== ALLIES / SPONSORS ========== -->
+    <section class="section allies" id="allies">
+      <h2 class="section-title reveal"><span class="script">Our allies</span><span class="display">SPONSORS &amp; PARTNERS</span></h2>
+      <p class="allies__label reveal">Prize Sponsor</p>
+      <div class="ally-card reveal">
+        <span class="ally-card__signal" aria-hidden="true"></span>
+        <span class="ally-card__placeholder">[ logo ]</span>
+        <span class="ally-card__hint">Holo-transmission pending · sponsor to be announced</span>
+      </div>
+      <p class="allies__label reveal">Community Partner</p>
+      <div class="ally-card reveal">
+        <span class="ally-card__signal" aria-hidden="true"></span>
+        <span class="ally-card__placeholder">[ logo ]</span>
+        <span class="ally-card__hint">Holo-transmission pending · partner to be announced</span>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="section faq" id="faq">
+      <h2 class="section-title reveal"><span class="script">Transmissions</span><span class="display">FREQUENTLY ASKED</span></h2>
+
+      <div class="faq__grid">
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">01</span>
+          <h3>What exactly is N.O.I.S.E.?</h3>
+          <p>A 24-hour overnight hardware hackathon by Mixed Signals MEC, Govt. Model Engineering College, Kochi. You design, build, test and demo an electronic system in one night.</p>
+        </article>
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">02</span>
+          <h3>Who can be in my crew?</h3>
+          <p>Teams of 2–4 members. One team lead is the point of contact. Every member contributes and attends checkpoints. Eligibility will be announced.</p>
+        </article>
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">03</span>
+          <h3>What can I build?</h3>
+          <p>Embedded: a working hardware prototype with input, processing and output. FPGA: RTL in Verilog / SystemVerilog deployed on an FPGA board. Software-only projects are not sufficient.</p>
+        </article>
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">04</span>
+          <h3>Can I bring my own hardware?</h3>
+          <p>Yes. Your own boards, sensors, modules and tools need no permission. We also lend boards and components first-come, first-served through the hardware request form.</p>
+        </article>
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">05</span>
+          <h3>How does the screening work?</h3>
+          <p>Round 1 is an online PDF abstract of about 300 words: title, track, team, problem, solution, what is distinctive, expected outcome and demo plan. Round 2 is the on-site buildathon.</p>
+        </article>
+        <article class="faq-card reveal">
+          <span class="faq-card__num" aria-hidden="true">06</span>
+          <h3>Who owns my idea?</h3>
+          <p>You do. You keep ownership of your ideas and designs. Selected crews also get hardware access, mentor reviews, a live demo and a showcase by Mixed Signals MEC.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== REGISTER / CONTACT ========== -->
+    <section class="section register" id="register">
+      <div class="register__card reveal">
+        <p class="script register__script">The Rebellion needs builders</p>
+        <h2 class="display">JOIN THE REBELLION</h2>
+        <p class="register__copy">Registration opens soon. Keep your crew of 2–4 ready, pick one path, and watch this space.</p>
+        <button class="btn btn--solid btn--big" id="registerBtn" type="button">Register Now <span aria-hidden="true">→</span></button>
+        <p class="register__msg" id="registerMsg" role="status" aria-live="polite"></p>
+
+        <div class="register__info">
+          <div>
+            <span>Base</span>
+            <p>Govt. Model Engineering College, Kochi · on-site + online · venue to be confirmed</p>
+          </div>
+          <div>
+            <span>Commanders</span>
+            <p>Event heads: names and phone numbers to be announced</p>
+          </div>
+          <div>
+            <span>Holo-channel</span>
+            <p>Social handles to be announced · Mixed Signals MEC</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>MIXED SIGNALS <em>×</em> <b>N.O.I.S.E.</b></span>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#about">› About</a>
+        <a href="#tracks">› Tracks</a>
+        <a href="#schedule">› Timeline</a>
+        <a href="#prizes">› Prizes</a>
+        <a href="#faq">› FAQ</a>
+        <a href="#register">› Register</a>
+      </nav>
+      <div class="footer__org">
+        <span>Hackathon organised by</span>
+        <strong>Mixed Signals MEC</strong>
+        <em>Govt. Model Engineering College, Kochi</em>
+      </div>
+    </div>
+    <div class="footer__sky">
+      <div class="footer__suns" aria-hidden="true"><i></i><i></i></div>
+      <div class="footer__dunes" aria-hidden="true"></div>
+      <div class="footer__word" aria-hidden="true">N.O.I.S.E.</div>
+    </div>
+    <p class="footer__fine">N.O.I.S.E. · 2026 · Night of Innovation in Silicon &amp; Electronics · A fan-themed hackathon. Not affiliated with or endorsed by any film studio.</p>
+  </footer>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
