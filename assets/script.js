@@ -905,13 +905,15 @@
   (function hyperspace() {
     var list = document.getElementById("hyperspace");
     if (!list) return;
+    // The fill bar sits beside the list, inside the shared .hyperspace-wrap.
+    var host = list.parentNode;
     var steps = Array.prototype.slice.call(list.querySelectorAll("li"));
     var dots = steps.map(function (li) { return li.querySelector(".hs-dot"); });
     var fill = document.getElementById("hsFill");
     var locked = -1;
 
     function update() {
-      var listRect = list.getBoundingClientRect();
+      var listRect = host.getBoundingClientRect();
       var mid = window.innerHeight * 0.55;
       var best = -1;
       steps.forEach(function (li, i) {
