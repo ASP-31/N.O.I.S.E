@@ -86,17 +86,20 @@ Every selected team gets hardware access, mentor reviews, a live demo, and a sho
 ### Files
 
 ```text
-index.html         Single page markup
-assets/style.css   Theme, layout, animation and responsive rules
-assets/script.js   Page interactions (vanilla JavaScript)
+index.html            Single page markup
+assets/style.css      Theme, layout, animation and responsive rules
+assets/script.js      Page interactions (vanilla JavaScript)
+assets/og-image.png   Social share preview card (1200×630)
 ```
 
 ### Features
 
 - Cinematic opening crawl that can be skipped (shown once per session)
-- Animated starfield background and scroll progress bar
+- Animated starfield background, scroll progress bar and nav scrollspy
 - Interactive holocron cube and lightsaber track selector
-- Countdown to the event
+- Countdown to the event with digit-tick motion
+- Honest "registrations open soon" state with a sticky mobile details bar
+- Open Graph and Twitter share preview card
 - "Blaster duel" canvas mini-game (pointer, touch and arrow keys; best score saved in the browser)
 - Scroll-reactive 24-hour timeline and expandable FAQ
 - Optional sound effects generated in the browser (no audio files)

@@ -143,7 +143,6 @@
     var el = document.getElementById("nav");
     var bar = document.getElementById("scrollBar");
     var burger = document.getElementById("navBurger");
-    var links = document.getElementById("navLinks");
 
     function onScroll() {
       var y = window.scrollY || document.documentElement.scrollTop;
@@ -154,17 +153,80 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    function closeMenu() {
+      el.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Open menu");
+      document.body.classList.remove("nav-lock");
+    }
+
     burger.addEventListener("click", function () {
       var open = el.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-lock", open);
     });
-    links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        el.classList.remove("is-open");
-        burger.setAttribute("aria-expanded", "false");
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && el.classList.contains("is-open")) {
+        closeMenu();
+        burger.focus();
       }
     });
+    document.addEventListener("click", function (e) {
+      if (el.classList.contains("is-open") && !el.contains(e.target)) closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && el.classList.contains("is-open")) closeMenu();
+    });
+  })();
+
+  /* ---------- 2b. Scrollspy + mobile sticky CTA ---------- */
+  (function scrollUI() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
+    var items = links.map(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      return section ? { link: link, section: section } : null;
+    }).filter(Boolean);
+    var cta = document.getElementById("mobileCta");
+    var register = document.getElementById("register");
+    var active = null;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var vh = window.innerHeight;
+      var line = y + vh * 0.34;
+      var next = null;
+      for (var i = 0; i < items.length; i++) {
+        var top = items[i].section.getBoundingClientRect().top + y;
+        if (top <= line) next = items[i];
+      }
+      if (register && register.getBoundingClientRect().top + y <= line) next = null;
+      if (next !== active) {
+        items.forEach(function (item) {
+          var on = item === next;
+          item.link.classList.toggle("is-current", on);
+          if (on) item.link.setAttribute("aria-current", "location");
+          else item.link.removeAttribute("aria-current");
+        });
+        active = next;
+      }
+      if (cta) {
+        var regTop = register ? register.getBoundingClientRect().top : Infinity;
+        var show = y > vh * 0.9 && regTop > vh * 0.55 && y + vh < document.documentElement.scrollHeight - 120;
+        cta.classList.toggle("is-on", show);
+      }
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
   })();
 
   /* ---------- 3. Reveal on scroll ---------- */
@@ -205,14 +267,22 @@
     var m = document.getElementById("cdMins");
     var s = document.getElementById("cdSecs");
     function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
+    function setValue(el, value) {
+      if (el.textContent === value) return;
+      el.textContent = value;
+      if (reduceMotion) return;
+      el.classList.remove("is-tick");
+      void el.offsetWidth;
+      el.classList.add("is-tick");
+    }
     function tick() {
       var diff = target - Date.now();
       if (diff <= 0) { d.textContent = h.textContent = m.textContent = s.textContent = "00"; return; }
       var sec = Math.floor(diff / 1000);
-      d.textContent = pad(Math.floor(sec / 86400));
-      h.textContent = pad(Math.floor((sec % 86400) / 3600));
-      m.textContent = pad(Math.floor((sec % 3600) / 60));
-      s.textContent = pad(sec % 60);
+      setValue(d, pad(Math.floor(sec / 86400)));
+      setValue(h, pad(Math.floor((sec % 86400) / 3600)));
+      setValue(m, pad(Math.floor((sec % 3600) / 60)));
+      setValue(s, pad(sec % 60));
     }
     tick();
     setInterval(tick, 1000);
@@ -983,7 +1053,8 @@
     var msg = document.getElementById("registerMsg");
     if (!btn || !msg) return;
     btn.addEventListener("click", function () {
-      msg.textContent = "Registrations open soon. The link will land here — keep your crew of 2–4 ready.";
+      if (btn.disabled) return;
+      msg.textContent = "Registrations are open. The link will appear here shortly.";
       btn.style.transform = "scale(0.96)";
       saberSound(true);
       setTimeout(function () { btn.style.transform = ""; }, 160);
