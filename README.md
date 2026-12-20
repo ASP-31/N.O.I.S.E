@@ -17,7 +17,7 @@ The event website is live in content structure, but several event details are st
 | Eligibility | To be announced |
 | Venue | On-site + online · venue to be confirmed |
 | Event heads and contacts | To be announced |
-| Social handles | To be announced |
+| Social handles | [Instagram](https://www.instagram.com/mixedsignalsmec) · [LinkedIn](https://www.linkedin.com/company/mixed-signals-mec/) · [Website](https://mixedsignals.mec.ac.in/) |
 | Sponsors and partners | To be announced |
 
 ## Tracks
@@ -86,20 +86,24 @@ Every selected team gets hardware access, mentor reviews, a live demo, and a sho
 ### Files
 
 ```text
-index.html         Single page markup
-assets/style.css   Theme, layout, animation and responsive rules
-assets/script.js   Page interactions (vanilla JavaScript)
+index.html            Single page markup
+assets/style.css      Theme, layout, animation and responsive rules
+assets/script.js      Page interactions (vanilla JavaScript)
+assets/og-image.png   Social share preview card (1200×630)
 ```
 
 ### Features
 
 - Cinematic opening crawl that can be skipped (shown once per session)
-- Animated starfield background and scroll progress bar
+- Hybrid theme: gold opening crawl that carries into the hero, over a black and white layout with magenta as the accent; green and blue mark the two tracks, red marks duel hazards
+- Animated starfield background, scroll progress bar and nav scrollspy
 - Interactive holocron cube and lightsaber track selector
-- Countdown to the event
-- "Blaster duel" canvas mini-game (pointer, touch and arrow keys; best score saved in the browser)
+- Countdown to the event with digit-tick motion
+- Honest "registrations open soon" state with a sticky mobile details bar
+- Open Graph and Twitter share preview card
+- "Blaster duel" canvas mini-game in a collapsed panel (pointer, touch and arrow keys; best score saved in the browser)
 - Scroll-reactive 24-hour timeline and expandable FAQ
-- Optional sound effects generated in the browser (no audio files)
+- Short lightsaber and duel sounds generated in the browser (no audio files)
 - Responsive layout, keyboard support and reduced-motion support
 
 ### Run locally
@@ -128,7 +132,8 @@ This site is maintained by Mixed Signals MEC. To report a problem or suggest a c
 
 - **Organiser:** Mixed Signals MEC, Govt. Model Engineering College, Kochi
 - **Event heads:** to be announced
-- **Social handles:** to be announced
+- **Social handles:** [Instagram](https://www.instagram.com/mixedsignalsmec) · [LinkedIn](https://www.linkedin.com/company/mixed-signals-mec/)
+- **Website:** <https://mixedsignals.mec.ac.in/>
 
 ## Disclaimer
 

@@ -66,7 +66,7 @@
           depth: Math.random() * 0.8 + 0.2,
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.018 + 0.006,
-          gold: Math.random() < 0.14
+          accent: Math.random() < 0.1
         });
       }
     }
@@ -96,9 +96,9 @@
         var py = s.y + my * 26 * s.depth;
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.gold
-          ? "rgba(255, 232, 31, " + (tw * 0.85).toFixed(3) + ")"
-          : "rgba(242, 239, 228, " + (tw * 0.7 * s.depth + 0.12).toFixed(3) + ")";
+        ctx.fillStyle = s.accent
+          ? "rgba(255, 79, 216, " + (tw * 0.85).toFixed(3) + ")"
+          : "rgba(247, 246, 248, " + (tw * 0.78 * s.depth + 0.14).toFixed(3) + ")";
         ctx.fill();
       }
 
@@ -109,8 +109,8 @@
         sh.life++;
         var a = 1 - sh.life / sh.max;
         var grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 12, sh.y - sh.vy * 12);
-        grad.addColorStop(0, "rgba(242, 239, 228, " + (a * 0.9).toFixed(3) + ")");
-        grad.addColorStop(1, "rgba(255, 232, 31, 0)");
+        grad.addColorStop(0, "rgba(247, 246, 248, " + (a * 0.9).toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(255, 79, 216, 0)");
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -143,7 +143,6 @@
     var el = document.getElementById("nav");
     var bar = document.getElementById("scrollBar");
     var burger = document.getElementById("navBurger");
-    var links = document.getElementById("navLinks");
 
     function onScroll() {
       var y = window.scrollY || document.documentElement.scrollTop;
@@ -154,17 +153,80 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    function closeMenu() {
+      el.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "Open menu");
+      document.body.classList.remove("nav-lock");
+    }
+
     burger.addEventListener("click", function () {
       var open = el.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", String(open));
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-lock", open);
     });
-    links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        el.classList.remove("is-open");
-        burger.setAttribute("aria-expanded", "false");
+    el.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && el.classList.contains("is-open")) {
+        closeMenu();
+        burger.focus();
       }
     });
+    document.addEventListener("click", function (e) {
+      if (el.classList.contains("is-open") && !el.contains(e.target)) closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && el.classList.contains("is-open")) closeMenu();
+    });
+  })();
+
+  /* ---------- 2b. Scrollspy + mobile sticky CTA ---------- */
+  (function scrollUI() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
+    var items = links.map(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      return section ? { link: link, section: section } : null;
+    }).filter(Boolean);
+    var cta = document.getElementById("mobileCta");
+    var register = document.getElementById("register");
+    var active = null;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var vh = window.innerHeight;
+      var line = y + vh * 0.34;
+      var next = null;
+      for (var i = 0; i < items.length; i++) {
+        var top = items[i].section.getBoundingClientRect().top + y;
+        if (top <= line) next = items[i];
+      }
+      if (register && register.getBoundingClientRect().top + y <= line) next = null;
+      if (next !== active) {
+        items.forEach(function (item) {
+          var on = item === next;
+          item.link.classList.toggle("is-current", on);
+          if (on) item.link.setAttribute("aria-current", "location");
+          else item.link.removeAttribute("aria-current");
+        });
+        active = next;
+      }
+      if (cta) {
+        var regTop = register ? register.getBoundingClientRect().top : Infinity;
+        var show = y > vh * 0.9 && regTop > vh * 0.55 && y + vh < document.documentElement.scrollHeight - 120;
+        cta.classList.toggle("is-on", show);
+      }
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
   })();
 
   /* ---------- 3. Reveal on scroll ---------- */
@@ -205,14 +267,22 @@
     var m = document.getElementById("cdMins");
     var s = document.getElementById("cdSecs");
     function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
+    function setValue(el, value) {
+      if (el.textContent === value) return;
+      el.textContent = value;
+      if (reduceMotion) return;
+      el.classList.remove("is-tick");
+      void el.offsetWidth;
+      el.classList.add("is-tick");
+    }
     function tick() {
       var diff = target - Date.now();
       if (diff <= 0) { d.textContent = h.textContent = m.textContent = s.textContent = "00"; return; }
       var sec = Math.floor(diff / 1000);
-      d.textContent = pad(Math.floor(sec / 86400));
-      h.textContent = pad(Math.floor((sec % 86400) / 3600));
-      m.textContent = pad(Math.floor((sec % 3600) / 60));
-      s.textContent = pad(sec % 60);
+      setValue(d, pad(Math.floor(sec / 86400)));
+      setValue(h, pad(Math.floor((sec % 86400) / 3600)));
+      setValue(m, pad(Math.floor((sec % 3600) / 60)));
+      setValue(s, pad(sec % 60));
     }
     tick();
     setInterval(tick, 1000);
@@ -220,16 +290,7 @@
 
   /* ---------- 5. Sounds (Web Audio, no files) ---------- */
   var audioCtx = null;
-  var soundOn = true;
-  var soundBtn = document.getElementById("soundBtn");
-  if (soundBtn) {
-    soundBtn.addEventListener("click", function () {
-      soundOn = !soundOn;
-      soundBtn.setAttribute("aria-pressed", String(soundOn));
-    });
-  }
   function getCtx() {
-    if (!soundOn) return null;
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -289,26 +350,6 @@
       ping.start(t + 0.25); ping.stop(t + 1.05);
     } catch (err) { /* ignore */ }
   }
-  // Short droid-style chirp for FAQ cards
-  function droidBeep() {
-    var ctx = getCtx();
-    if (!ctx) return;
-    try {
-      var t = ctx.currentTime;
-      var osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = "square";
-      osc.frequency.setValueAtTime(880, t);
-      osc.frequency.exponentialRampToValueAtTime(1760, t + 0.06);
-      osc.frequency.exponentialRampToValueAtTime(1100, t + 0.1);
-      osc.frequency.exponentialRampToValueAtTime(1900, t + 0.16);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.035, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(t); osc.stop(t + 0.22);
-    } catch (err) { /* ignore */ }
-  }
-
   /* ---------- 6. Track switch (lightsaber tabs) ---------- */
   var onTrackChange = null;
   (function tracks() {
@@ -653,14 +694,14 @@
       ctx.rotate(player.angle);
 
       // hilt
-      ctx.fillStyle = "#4a4a41";
+      ctx.fillStyle = "#494950";
       if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(-8, -18, 16, 40, 5); ctx.fill(); }
       else ctx.fillRect(-8, -18, 16, 40);
-      ctx.fillStyle = "#191917";
+      ctx.fillStyle = "#19191d";
       ctx.fillRect(-8, -10, 16, 3);
       ctx.fillRect(-8, 2, 16, 3);
       ctx.fillRect(-8, 12, 16, 3);
-      ctx.fillStyle = "#c9c9b8";
+      ctx.fillStyle = "#c9c9d0";
       ctx.fillRect(-9, -21, 18, 5);
       ctx.fillStyle = blade.main;
       ctx.fillRect(3, 5, 3, 7);
@@ -692,7 +733,7 @@
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i];
         var tw = st.a * (0.65 + 0.35 * Math.sin((ts || 0) * 0.0012 + st.ph));
-        ctx.fillStyle = "rgba(241, 241, 233, " + tw.toFixed(3) + ")";
+        ctx.fillStyle = "rgba(247, 246, 248, " + tw.toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
@@ -701,12 +742,12 @@
       // distant ringed planet
       ctx.save();
       var pg = ctx.createRadialGradient(770, 92, 6, 770, 92, 72);
-      pg.addColorStop(0, "rgba(255, 232, 31, 0.2)");
-      pg.addColorStop(0.65, "rgba(255, 170, 60, 0.06)");
-      pg.addColorStop(1, "rgba(255, 170, 60, 0)");
+      pg.addColorStop(0, "rgba(255, 79, 216, 0.22)");
+      pg.addColorStop(0.65, "rgba(192, 75, 255, 0.08)");
+      pg.addColorStop(1, "rgba(192, 75, 255, 0)");
       ctx.fillStyle = pg;
       ctx.beginPath(); ctx.arc(770, 92, 72, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(255, 232, 31, 0.24)";
+      ctx.strokeStyle = "rgba(255, 79, 216, 0.26)";
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(770, 92, 42, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(770, 92, 70, 15, -0.35, 0, Math.PI * 2); ctx.stroke();
@@ -714,8 +755,8 @@
 
       // floor
       var fg = ctx.createLinearGradient(0, GROUND - 6, 0, H);
-      fg.addColorStop(0, "rgba(255, 232, 31, 0)");
-      fg.addColorStop(1, "rgba(255, 232, 31, 0.09)");
+      fg.addColorStop(0, "rgba(255, 79, 216, 0)");
+      fg.addColorStop(1, "rgba(255, 79, 216, 0.09)");
       ctx.fillStyle = fg;
       ctx.fillRect(0, GROUND - 6, W, H - GROUND + 6);
       ctx.save();
@@ -881,26 +922,6 @@
     });
   })();
 
-  /* ---------- 8. Tilt effect on cards ---------- */
-  (function tilt() {
-    if (reduceMotion || window.matchMedia("(hover: none)").matches) return;
-    var cards = document.querySelectorAll(".tilt");
-    cards.forEach(function (card) {
-      card.style.transformStyle = "preserve-3d";
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transition = "transform 0.08s linear, border-color 0.25s, box-shadow 0.25s";
-        card.style.transform = "perspective(700px) rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 10).toFixed(2) + "deg) translateY(-3px)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.style.transition = "transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s, box-shadow 0.25s";
-        card.style.transform = "";
-      });
-    });
-  })();
-
   /* ---------- 9. Hyperspace route: light the line as you scroll ---------- */
   (function hyperspace() {
     var list = document.getElementById("hyperspace");
@@ -949,7 +970,6 @@
           [{ transform: "translateX(0)" }, { transform: "translateX(10px)" }, { transform: "translateX(0)" }],
           { duration: 320, easing: "ease-out" }
         );
-        droidBeep();
       });
     });
     // resume scroll-follow when the pointer leaves the list
@@ -968,7 +988,6 @@
       function toggle() {
         var open = card.classList.toggle("is-open");
         card.setAttribute("aria-expanded", String(open));
-        if (open) droidBeep(); else saberSound(false);
       }
       card.addEventListener("click", toggle);
       card.addEventListener("keydown", function (e) {
@@ -983,7 +1002,8 @@
     var msg = document.getElementById("registerMsg");
     if (!btn || !msg) return;
     btn.addEventListener("click", function () {
-      msg.textContent = "Registrations open soon. The link will land here — keep your crew of 2–4 ready.";
+      if (btn.disabled) return;
+      msg.textContent = "Registrations are open. The link will appear here shortly.";
       btn.style.transform = "scale(0.96)";
       saberSound(true);
       setTimeout(function () { btn.style.transform = ""; }, 160);
