@@ -118,7 +118,7 @@ The site is fully static. Publish the repository root with GitHub Pages or any s
 
 ### Browser support
 
-Current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. The page uses only standard HTML, CSS and JavaScript, and loads the Michroma, Caveat and Chakra Petch fonts from Google Fonts.
+Current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. The page uses only standard HTML, CSS and JavaScript, and loads the Pathway Gothic One, Barlow and Share Tech Mono fonts from Google Fonts.
 
 ## Contributing
 

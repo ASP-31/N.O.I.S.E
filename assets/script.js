@@ -66,7 +66,7 @@
           depth: Math.random() * 0.8 + 0.2,
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.018 + 0.006,
-          lime: Math.random() < 0.12
+          gold: Math.random() < 0.14
         });
       }
     }
@@ -96,9 +96,9 @@
         var py = s.y + my * 26 * s.depth;
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.lime
-          ? "rgba(202, 239, 25, " + (tw * 0.85).toFixed(3) + ")"
-          : "rgba(241, 241, 233, " + (tw * 0.7 * s.depth + 0.12).toFixed(3) + ")";
+        ctx.fillStyle = s.gold
+          ? "rgba(255, 232, 31, " + (tw * 0.85).toFixed(3) + ")"
+          : "rgba(242, 239, 228, " + (tw * 0.7 * s.depth + 0.12).toFixed(3) + ")";
         ctx.fill();
       }
 
@@ -109,8 +109,8 @@
         sh.life++;
         var a = 1 - sh.life / sh.max;
         var grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 12, sh.y - sh.vy * 12);
-        grad.addColorStop(0, "rgba(241, 241, 233, " + (a * 0.9).toFixed(3) + ")");
-        grad.addColorStop(1, "rgba(202, 239, 25, 0)");
+        grad.addColorStop(0, "rgba(242, 239, 228, " + (a * 0.9).toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(255, 232, 31, 0)");
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -373,8 +373,8 @@
     // Game world: 900 x 440 units; the canvas is scaled to fit its box.
     var W = 900, H = 440, GROUND = H - 20, PY = H - 44, REACH = 138, HALF_W = 34;
     var COLORS = {
-      embedded: { main: "#57ff6b", soft: "rgba(87, 255, 107, 0.35)", warm: "#d6ffc8" },
-      fpga: { main: "#4db8ff", soft: "rgba(77, 184, 255, 0.35)", warm: "#bfe8ff" }
+      embedded: { main: "#3dff6e", soft: "rgba(61, 255, 110, 0.35)", warm: "#d6ffc8" },
+      fpga: { main: "#3fb5ff", soft: "rgba(63, 181, 255, 0.35)", warm: "#bfe8ff" }
     };
     var bladeKey = "embedded";
     var blade = COLORS.embedded;
@@ -701,12 +701,12 @@
       // distant ringed planet
       ctx.save();
       var pg = ctx.createRadialGradient(770, 92, 6, 770, 92, 72);
-      pg.addColorStop(0, "rgba(202, 239, 25, 0.2)");
-      pg.addColorStop(0.65, "rgba(202, 239, 25, 0.05)");
-      pg.addColorStop(1, "rgba(202, 239, 25, 0)");
+      pg.addColorStop(0, "rgba(255, 232, 31, 0.2)");
+      pg.addColorStop(0.65, "rgba(255, 170, 60, 0.06)");
+      pg.addColorStop(1, "rgba(255, 170, 60, 0)");
       ctx.fillStyle = pg;
       ctx.beginPath(); ctx.arc(770, 92, 72, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(202, 239, 25, 0.22)";
+      ctx.strokeStyle = "rgba(255, 232, 31, 0.24)";
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(770, 92, 42, 0, Math.PI * 2); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(770, 92, 70, 15, -0.35, 0, Math.PI * 2); ctx.stroke();
@@ -714,8 +714,8 @@
 
       // floor
       var fg = ctx.createLinearGradient(0, GROUND - 6, 0, H);
-      fg.addColorStop(0, "rgba(202, 239, 25, 0)");
-      fg.addColorStop(1, "rgba(202, 239, 25, 0.1)");
+      fg.addColorStop(0, "rgba(255, 232, 31, 0)");
+      fg.addColorStop(1, "rgba(255, 232, 31, 0.09)");
       ctx.fillStyle = fg;
       ctx.fillRect(0, GROUND - 6, W, H - GROUND + 6);
       ctx.save();
@@ -745,7 +745,7 @@
       // floating +1
       ctx.save();
       ctx.textAlign = "center";
-      ctx.font = "600 26px 'Chakra Petch', sans-serif";
+      ctx.font = "600 26px 'Barlow', sans-serif";
       for (var f = 0; f < floats.length; f++) {
         var fl = floats[f], ft = fl.life / fl.max;
         ctx.globalAlpha = Math.max(0, 1 - ft);

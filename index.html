@@ -7,15 +7,16 @@
   <meta name="description" content="N.O.I.S.E. 2026 is a 24-hour overnight hardware hackathon by Mixed Signals MEC. Two tracks: Embedded Systems and FPGA / VLSI. May the silicon be with you." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Caveat:wght@600;700&family=Chakra+Petch:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0c'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6z' fill='%23caef19'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Pathway+Gothic+One&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304050a'/%3E%3Cpath d='M16 3l3 10 10 3-10 3-3 10-3-10-10-3 10-3z' fill='%23ffe81f'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
 
   <!-- ========== OPENING CRAWL ========== -->
   <div class="crawl" id="crawl" aria-hidden="true">
-    <p class="crawl__intro">A long time ago in a lab<br />not so far away…</p>
+    <div class="crawl__stars"></div>
+    <p class="crawl__intro">A long time ago in a galaxy<br />not so far away…</p>
     <div class="crawl__stage">
       <div class="crawl__text">
         <p class="crawl__ep">Episode 2026</p>
@@ -39,7 +40,7 @@
   <!-- ========== NAV ========== -->
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top" aria-label="N.O.I.S.E. home">
-      <span class="brand-mark" aria-hidden="true">✦</span>
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z" /></svg>
       <span class="brand-text"><span class="hide-sm">MIXED SIGNALS <em>×</em> </span><b>N.O.I.S.E.</b></span>
     </a>
     <nav class="nav__links" id="navLinks" aria-label="Main">
@@ -66,12 +67,16 @@
       <!-- Battle station line art -->
       <svg class="battle-station" viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="92" />
-        <ellipse cx="100" cy="104" rx="92" ry="11" />
-        <path d="M12 92h176" />
-        <circle cx="132" cy="70" r="27" class="bs-dish" />
-        <circle cx="132" cy="70" r="10" />
-        <path d="M106 70h16M132 44v16" />
-        <path d="M40 150c18 6 40 10 62 10s44-4 62-10" opacity=".5" />
+        <ellipse cx="100" cy="100" rx="92" ry="15" />
+        <path d="M8 100h184" />
+        <ellipse cx="100" cy="100" rx="30" ry="92" opacity=".35" />
+        <ellipse cx="100" cy="100" rx="62" ry="92" opacity=".22" />
+        <ellipse cx="100" cy="100" rx="92" ry="38" opacity=".22" />
+        <circle cx="132" cy="68" r="26" class="bs-dish" />
+        <circle cx="132" cy="68" r="10" />
+        <path d="M106 68h12M146 68h14M132 42v12M132 82v14" />
+        <circle cx="132" cy="68" r="2.6" class="bs-laser" />
+        <path d="M40 152c18 6 40 10 62 10s44-4 62-10" opacity=".45" />
       </svg>
 
       <!-- Starfighters crossing the sky -->
@@ -100,12 +105,12 @@
         </svg>
       </div>
 
-      <p class="hero__kicker script reveal">Episode 2026 · A Mixed Signals MEC production</p>
+      <p class="hero__kicker kicker reveal">Episode 2026 · A Mixed Signals MEC production</p>
 
       <h1 class="hero__title">
-        <span class="line reveal">THE FORCE</span>
+        <span class="line line--gold reveal">THE FORCE</span>
         <span class="line reveal">IS IN SILICON</span>
-        <span class="hero__script script reveal">May the circuit be with you.</span>
+        <span class="hero__script kicker reveal">May the circuit be with you.</span>
       </h1>
 
       <p class="hero__sub reveal">N.O.I.S.E. — Night of Innovation in Silicon &amp; Electronics. A 24-hour overnight hardware hackathon. Build the circuit. Command the system.</p>
@@ -126,7 +131,7 @@
         <span class="holocron__beam"></span>
         <span class="holocron__pulse"></span>
       </button>
-      <p class="holocron__hint script reveal">tap the holocron</p>
+      <p class="holocron__hint kicker reveal">tap the holocron</p>
 
       <div class="hero__meta">
         <div class="meta-card tilt reveal">
@@ -154,7 +159,7 @@
 
     <!-- ========== ABOUT ========== -->
     <section class="section about" id="about">
-      <h2 class="section-title reveal"><span class="script">The Mission</span><span class="display">ABOUT N.O.I.S.E.</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">The Mission</span><span class="display">ABOUT N.O.I.S.E.</span></h2>
 
       <div class="about__grid">
         <div class="about__text">
@@ -174,7 +179,7 @@
 
     <!-- ========== COUNTDOWN ========== -->
     <section class="section countdown-wrap" aria-label="Countdown">
-      <p class="countdown__caption script reveal">The countdown to ignition</p>
+      <p class="countdown__caption kicker reveal">The countdown to ignition</p>
       <div class="countdown reveal" id="countdown">
         <div class="countdown__unit"><span class="countdown__num" id="cdDays">00</span><span class="countdown__label">Days</span></div>
         <span class="countdown__colon" aria-hidden="true">:</span>
@@ -191,7 +196,7 @@
     <section class="section tagline">
       <h2 class="tagline__title reveal">
         <span class="display">BUILD THE CIRCUIT.</span>
-        <span class="display lime">COMMAND THE SYSTEM.</span>
+        <span class="display gold">COMMAND THE SYSTEM.</span>
       </h2>
       <p class="tagline__sub reveal">Four moves stand between you and the council of judges.</p>
     </section>
@@ -203,28 +208,28 @@
           <span class="step-card__badge" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
           </span>
-          <h3 class="script">Hear the call</h3>
+          <h3 class="kicker">Hear the call</h3>
           <p>Form a crew of 2–4. Pick one path. Send your abstract in Round 1.</p>
         </article>
         <article class="step-card tilt reveal">
           <span class="step-card__badge" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M20 4L10.5 13.5M8 14l2 2M4 20l2.5-2.5M9 11l4 4M6 14l4 4M14 6l4 4"/></svg>
           </span>
-          <h3 class="script">Forge the blade</h3>
+          <h3 class="kicker">Forge the blade</h3>
           <p>Sensors, boards, RTL and firmware. Build only inside the 24 hours.</p>
         </article>
         <article class="step-card tilt reveal">
           <span class="step-card__badge" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 11-7 7-7-7zM12 3v18M5 14h14"/></svg>
           </span>
-          <h3 class="script">Face the trials</h3>
+          <h3 class="kicker">Face the trials</h3>
           <p>Test your system. Pass the mentor checkpoint. Fix what fails.</p>
         </article>
         <article class="step-card tilt reveal">
           <span class="step-card__badge" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L6 21l6-3 6 3-2.5-7.5"/></svg>
           </span>
-          <h3 class="script">Join the council</h3>
+          <h3 class="kicker">Join the council</h3>
           <p>Present a live demo to the judging panel. Claim your bounty.</p>
         </article>
       </div>
@@ -232,7 +237,7 @@
 
     <!-- ========== TRACKS ========== -->
     <section class="section tracks" id="tracks">
-      <h2 class="section-title reveal"><span class="script">Choose your side</span><span class="display">TWO PATHS</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">Choose your side</span><span class="display">TWO PATHS</span></h2>
       <p class="section-lead reveal">Pick one path at registration. Each path has its own blade, its own prize pool, its own limits and its own trials. Tap a lightsaber to ignite it.</p>
 
       <div class="sabers reveal" role="tablist" aria-label="Tracks">
@@ -253,7 +258,7 @@
         <div class="track-panel__head">
           <div>
             <span class="track-tag">Track 01 · Embedded Systems</span>
-            <h3 class="track-panel__motto script">Sense. Compute. Respond.</h3>
+            <h3 class="track-panel__motto kicker">Sense. Compute. Respond.</h3>
             <p>Complete sensor-driven electronic prototypes built with microcontrollers, sensors, actuators and firmware.</p>
           </div>
           <div class="track-panel__prize">
@@ -303,7 +308,7 @@
         <div class="track-panel__head">
           <div>
             <span class="track-tag">Track 02 · FPGA / VLSI</span>
-            <h3 class="track-panel__motto script">From algorithm to silicon.</h3>
+            <h3 class="track-panel__motto kicker">From algorithm to silicon.</h3>
             <p>Digital hardware architectures and accelerators in Verilog / SystemVerilog, deployed on an FPGA board. Focus: edge AI and real-time signal processing.</p>
           </div>
           <div class="track-panel__prize">
@@ -362,7 +367,7 @@
         <div class="duel__stage" id="duelStage">
           <canvas class="duel__canvas" id="duelCanvas" width="900" height="440" tabindex="0" aria-label="Duel arena. Move the lightsaber with the pointer or the left and right arrow keys to deflect red blaster bolts."></canvas>
           <div class="duel__overlay" id="duelOverlay">
-            <p class="duel__overlay-script script" id="duelOverlayScript">Ready, youngling?</p>
+            <p class="duel__overlay-script kicker" id="duelOverlayScript">Ready, youngling?</p>
             <p class="duel__overlay-text" id="duelOverlayText">Swing your lightsaber into the red bolts. Each deflect adds one point. Three misses end the duel.</p>
             <button class="btn btn--solid" id="duelBtn" type="button">Ignite lightsaber</button>
           </div>
@@ -373,34 +378,34 @@
 
     <!-- ========== SCHEDULE ========== -->
     <section class="section schedule" id="schedule">
-      <h2 class="section-title reveal"><span class="script">The campaign</span><span class="display">TIMELINE</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">The campaign</span><span class="display">TIMELINE</span></h2>
 
       <div class="rounds">
         <div class="round-card tilt reveal">
           <span class="round-card__num">01</span>
           <h3>Registrations open</h3>
-          <p class="round-card__script script">The call goes out</p>
+          <p class="round-card__kicker kicker">The call goes out</p>
           <p>Form your crew and choose one track.</p>
           <span class="round-card__date">Date · to be announced</span>
         </div>
         <div class="round-card tilt reveal">
           <span class="round-card__num">02</span>
           <h3>Registrations close</h3>
-          <p class="round-card__script script">The gates seal</p>
+          <p class="round-card__kicker kicker">The gates seal</p>
           <p>Last call for the galaxy's builders.</p>
           <span class="round-card__date">Date · to be announced</span>
         </div>
         <div class="round-card tilt reveal">
           <span class="round-card__num">03</span>
           <h3>Shortlist announced</h3>
-          <p class="round-card__script script">The chosen crews</p>
+          <p class="round-card__kicker kicker">The chosen crews</p>
           <p>Selected teams receive the final challenge.</p>
           <span class="round-card__date">Date · to be announced</span>
         </div>
         <div class="round-card tilt reveal">
           <span class="round-card__num">04</span>
           <h3>Buildathon</h3>
-          <p class="round-card__script script">Into hyperspace</p>
+          <p class="round-card__kicker kicker">Into hyperspace</p>
           <p>24 hours on-site. Results and awards at the close.</p>
           <span class="round-card__date">6–7 March 2026 · tentative</span>
         </div>
@@ -438,7 +443,7 @@
 
     <!-- ========== PRIZES ========== -->
     <section class="section prizes" id="prizes">
-      <h2 class="section-title reveal"><span class="script">The bounty</span><span class="display">PRIZES &amp; PERKS</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">The bounty</span><span class="display">PRIZES &amp; PERKS</span></h2>
 
       <div class="bounty">
         <div class="bounty__row reveal">
@@ -461,7 +466,7 @@
       <div class="more reveal">
         <div class="more__tags" aria-hidden="true">
           <span class="tag tag--dark tilt">Is that all?</span>
-          <span class="tag tag--lime tilt">NOPE!</span>
+          <span class="tag tag--gold tilt">NOPE!</span>
         </div>
         <h3 class="more__title display">EVERY SELECTED CREW GETS MORE</h3>
         <ul class="perks">
@@ -476,7 +481,7 @@
 
     <!-- ========== RULES & HARDWARE ========== -->
     <section class="section rules" id="rules">
-      <h2 class="section-title reveal"><span class="script">Code of the Order</span><span class="display">RULES &amp; HARDWARE</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">Code of the Order</span><span class="display">RULES &amp; HARDWARE</span></h2>
 
       <div class="rules__grid">
         <article class="rule-card reveal">
@@ -513,7 +518,7 @@
 
     <!-- ========== ALLIES / SPONSORS ========== -->
     <section class="section allies" id="allies">
-      <h2 class="section-title reveal"><span class="script">Our allies</span><span class="display">SPONSORS &amp; PARTNERS</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">Our allies</span><span class="display">SPONSORS &amp; PARTNERS</span></h2>
       <p class="allies__label reveal">Prize Sponsor</p>
       <div class="ally-card reveal">
         <span class="ally-card__signal" aria-hidden="true"></span>
@@ -530,7 +535,7 @@
 
     <!-- ========== FAQ ========== -->
     <section class="section faq" id="faq">
-      <h2 class="section-title reveal"><span class="script">Transmissions</span><span class="display">FREQUENTLY ASKED</span></h2>
+      <h2 class="section-title reveal"><span class="kicker">Transmissions</span><span class="display">FREQUENTLY ASKED</span></h2>
 
       <div class="faq__grid">
         <article class="faq-card reveal">
@@ -569,7 +574,7 @@
     <!-- ========== REGISTER / CONTACT ========== -->
     <section class="section register" id="register">
       <div class="register__card reveal">
-        <p class="script register__script">The Rebellion needs builders</p>
+        <p class="kicker register__script">The Rebellion needs builders</p>
         <h2 class="display">JOIN THE REBELLION</h2>
         <p class="register__copy">Registration opens soon. Keep your crew of 2–4 ready, pick one path, and watch this space.</p>
         <button class="btn btn--solid btn--big" id="registerBtn" type="button">Register Now <span aria-hidden="true">→</span></button>
@@ -597,7 +602,7 @@
   <footer class="footer">
     <div class="footer__top">
       <div class="footer__brand">
-        <span class="brand-mark" aria-hidden="true">✦</span>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z" /></svg>
         <span>MIXED SIGNALS <em>×</em> <b>N.O.I.S.E.</b></span>
       </div>
       <nav class="footer__links" aria-label="Footer">
@@ -616,7 +621,10 @@
     </div>
     <div class="footer__sky">
       <div class="footer__suns" aria-hidden="true"><i></i><i></i></div>
-      <div class="footer__dunes" aria-hidden="true"></div>
+      <svg class="footer__dunes" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 118 C 150 70 320 62 470 104 C 620 148 760 92 900 82 C 1020 74 1120 94 1200 120 L1200 200 L0 200 Z" />
+        <path d="M0 152 C 200 112 380 132 560 152 C 760 174 920 124 1200 152 L1200 200 L0 200 Z" />
+      </svg>
       <div class="footer__word" aria-hidden="true">N.O.I.S.E.</div>
     </div>
     <p class="footer__fine">N.O.I.S.E. · 2026 · Night of Innovation in Silicon &amp; Electronics · A fan-themed hackathon. Not affiliated with or endorsed by any film studio.</p>
